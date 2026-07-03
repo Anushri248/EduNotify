@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { AuthContext } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { FiUsers, FiBook, FiBell, FiLayers } from 'react-icons/fi';
@@ -58,7 +59,7 @@ const Dashboard = () => {
         const config = {
           headers: { Authorization: `Bearer ${user.token}` },
         };
-        const { data } = await axios.get('http://localhost:5000/api/dashboard/stats', config);
+        const { data } = await axios.get(`${API_BASE}/api/dashboard/stats`, config);
         setStats(data);
       } catch (error) {
         console.error('Failed to fetch dashboard stats', error);

@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../../context/AuthContext';
 import BaseModal from '../Common/BaseModal';
@@ -62,14 +63,14 @@ const StudentForm = ({ onClose, onSuccess, student }) => {
     try {
       if (student) {
         await axios.put(
-          `http://localhost:5000/api/students/${student._id}`,
+          `${API_BASE}/api/students/${student._id}`,
           form,
           { headers: { Authorization: `Bearer ${user.token}` } }
         );
         toast.success('student updated successfully!');
       } else {
         await axios.post(
-          'http://localhost:5000/api/students',
+          `${API_BASE}/api/students`,
           form,
           { headers: { Authorization: `Bearer ${user.token}` } }
         );

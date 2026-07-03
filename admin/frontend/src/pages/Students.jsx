@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
 import Table from '../components/Common/Table';
@@ -26,7 +27,7 @@ const Students = () => {
       };
       // Added timestamp to prevent browser caching of GET request
       const { data } = await axios.get(
-        `http://localhost:5000/api/students?page=${pageNum}&keyword=${searchKeyword}&t=${new Date().getTime()}`,
+        `${API_BASE}/api/students?page=${pageNum}&keyword=${searchKeyword}&t=${new Date().getTime()}`,
         config
       );
       setStudents(data.students);
@@ -49,7 +50,7 @@ const Students = () => {
         const config = {
           headers: { Authorization: `Bearer ${user.token}` },
         };
-        await axios.patch(`http://localhost:5000/api/students/${id}/ban`, {}, config);
+        await axios.patch(`${API_BASE}/api/students/${id}/ban`, {}, config);
         toast.success('Student status updated');
         fetchStudents(page, keyword);
       } catch (error) {
@@ -63,7 +64,7 @@ const Students = () => {
       const config = {
         headers: { Authorization: `Bearer ${user.token}` },
       };
-      await axios.delete(`http://localhost:5000/api/students/${id}`, config);
+      await axios.delete(`${API_BASE}/api/students/${id}`, config);
       toast.success('Student deleted');
       fetchStudents(page, keyword);
     } catch (error) {

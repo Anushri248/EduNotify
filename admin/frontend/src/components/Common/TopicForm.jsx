@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 import axios from 'axios';
+import API_BASE from '../../api';
 import { toast } from 'react-toastify';
 import { FaTimes } from 'react-icons/fa';
 
@@ -65,10 +66,10 @@ const TopicForm = ({ isOpen, onClose, topic, onSave, token }) => {
       };
 
       if (topic) {
-        await axios.put(`http://localhost:5000/api/topics/${topic._id}`, formData, config);
+        await axios.put(`${API_BASE}/api/topics/${topic._id}`, formData, config);
         toast.success('Topic updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/topics', formData, config);
+        await axios.post(`${API_BASE}/api/topics`, formData, config);
         toast.success('Topic created successfully');
       }
       onSave();
@@ -80,7 +81,7 @@ const TopicForm = ({ isOpen, onClose, topic, onSave, token }) => {
   const handleImageUpload = (blobInfo, progress) => new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.withCredentials = false;
-    xhr.open('POST', 'http://localhost:5000/api/upload');
+    xhr.open('POST', `${API_BASE}/api/upload`);
 
     xhr.upload.onprogress = (e) => {
       progress((e.loaded / e.total) * 100);

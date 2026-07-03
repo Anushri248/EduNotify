@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { useParams, useNavigate } from 'react-router-dom';
 import { StudentAuthContext } from '../context/StudentAuthContext';
 import { toast } from 'react-toastify';
@@ -19,7 +20,7 @@ const StudentTopicDetail = () => {
         const config = {
           headers: { Authorization: `Bearer ${student.token}` },
         };
-        const res = await axios.get(`http://localhost:5000/api/student/topics/${id}`, config);
+        const res = await axios.get(`${API_BASE}/api/student/topics/${id}`, config);
         setTopic(res.data.data);
         
         // Ensure we check if it is already completed. We need to check student.completedTopics but 
@@ -60,7 +61,7 @@ const StudentTopicDetail = () => {
           const config = {
             headers: { Authorization: `Bearer ${student.token}` },
           };
-          await axios.post(`http://localhost:5000/api/student/topics/${id}/complete`, {}, config);
+          await axios.post(`${API_BASE}/api/student/topics/${id}/complete`, {}, config);
           setIsCompleted(true);
           toast.success("Topic marked as completed!");
         } catch (error) {

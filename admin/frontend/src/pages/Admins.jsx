@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
 import Table from '../components/Common/Table';
@@ -21,7 +22,7 @@ const Admins = () => {
         headers: { Authorization: `Bearer ${user.token}` },
       };
       const { data } = await axios.get(
-        `http://localhost:5000/api/admins?page=${pageNum}&keyword=${searchKeyword}`,
+        `${API_BASE}/api/admins?page=${pageNum}&keyword=${searchKeyword}`,
         config
       );
       setAdmins(data.admins);
@@ -44,7 +45,7 @@ const Admins = () => {
         const config = {
           headers: { Authorization: `Bearer ${user.token}` },
         };
-        await axios.delete(`http://localhost:5000/api/admins/${id}`, config);
+        await axios.delete(`${API_BASE}/api/admins/${id}`, config);
         toast.success('Admin deleted');
         fetchAdmins(page, keyword);
       } catch (error) {

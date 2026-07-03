@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { StudentAuthContext } from '../context/StudentAuthContext';
 import { toast } from 'react-toastify';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -29,7 +30,7 @@ const StudentTopics = () => {
         headers: { Authorization: `Bearer ${student.token}` },
       };
       
-      let url = `http://localhost:5000/api/student/topics?page=1&limit=50`;
+      let url = `${API_BASE}/api/student/topics?page=1&limit=50`;
       if (subjectFilter) url += `&subject=${subjectFilter}`;
       if (searchTerm) url += `&search=${searchTerm}`;
 

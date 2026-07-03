@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
 import Table from '../components/Common/Table';
@@ -66,7 +67,7 @@ const EmailNotifications = () => {
     try {
       setStatsLoading(true);
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      const { data } = await axios.get('http://localhost:5000/api/emails/stats', config);
+      const { data } = await axios.get(`${API_BASE}/api/emails/stats`, config);
       setStats(data);
     } catch (error) {
       console.error('Error fetching statistics:', error);
@@ -79,7 +80,7 @@ const EmailNotifications = () => {
     try {
       setHistoryLoading(true);
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      const { data } = await axios.get(`http://localhost:5000/api/emails/history?page=${pageNum}`, config);
+      const { data } = await axios.get(`${API_BASE}/api/emails/history?page=${pageNum}`, config);
       setHistory(data.notifications);
       setPages(data.pages);
       setPage(data.page);
@@ -132,7 +133,7 @@ const EmailNotifications = () => {
       const subjectQuery = currentForm.targetSubjects.join(',');
 
       const { data } = await axios.get(
-        `http://localhost:5000/api/emails/eligible?classes=${classQuery}&subjects=${subjectQuery}`, 
+        `${API_BASE}/api/emails/eligible?classes=${classQuery}&subjects=${subjectQuery}`, 
         config
       );
       setPreviewStudents(data.students);
@@ -180,7 +181,7 @@ const EmailNotifications = () => {
     try {
       setSendingEmail(true);
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      await axios.post('http://localhost:5000/api/emails/send', form, config);
+      await axios.post(`${API_BASE}/api/emails/send`, form, config);
       toast.success('Email notifications delivered successfully!');
       
       // Reset flow
@@ -204,7 +205,7 @@ const EmailNotifications = () => {
       setDetailsLoading(true);
       setShowDetailsModal(true);
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      const { data } = await axios.get(`http://localhost:5000/api/emails/${id}/details`, config);
+      const { data } = await axios.get(`${API_BASE}/api/emails/${id}/details`, config);
       setDetailsEmail(data);
       // optionally refresh history if statuses changed
       fetchHistory(page);
@@ -221,7 +222,7 @@ const EmailNotifications = () => {
     try {
       setDeleteLoading(true);
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      await axios.delete(`http://localhost:5000/api/emails/${id}`, config);
+      await axios.delete(`${API_BASE}/api/emails/${id}`, config);
       toast.success('Email log deleted successfully');
       if (showDetailsModal) setShowDetailsModal(false);
       fetchHistory(page);

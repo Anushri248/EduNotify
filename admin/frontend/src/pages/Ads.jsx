@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
 import Table from '../components/Common/Table';
@@ -20,7 +21,7 @@ const Ads = () => {
         headers: { Authorization: `Bearer ${user.token}` },
       };
       const { data } = await axios.get(
-        `http://localhost:5000/api/ads?page=${pageNum}`,
+        `${API_BASE}/api/ads?page=${pageNum}`,
         config
       );
       setAds(data.ads);
@@ -43,7 +44,7 @@ const Ads = () => {
         const config = {
           headers: { Authorization: `Bearer ${user.token}` },
         };
-        await axios.delete(`http://localhost:5000/api/ads/${id}`, config);
+        await axios.delete(`${API_BASE}/api/ads/${id}`, config);
         toast.success('Ad deleted');
         fetchAds(page);
       } catch (error) {

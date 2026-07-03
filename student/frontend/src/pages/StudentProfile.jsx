@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { StudentAuthContext } from '../context/StudentAuthContext';
 import { toast } from 'react-toastify';
 
@@ -14,7 +15,7 @@ const StudentProfile = () => {
         const config = {
           headers: { Authorization: `Bearer ${student.token}` },
         };
-        const res = await axios.get('http://localhost:5000/api/student/profile', config);
+        const res = await axios.get(`${API_BASE}/api/student/profile`, config);
         setProfile(res.data.data);
       } catch (error) {
         toast.error('Failed to load profile');

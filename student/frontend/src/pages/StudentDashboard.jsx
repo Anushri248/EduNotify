@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { StudentAuthContext } from '../context/StudentAuthContext';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
@@ -52,7 +53,7 @@ const StudentDashboard = () => {
             Authorization: `Bearer ${student.token}`,
           },
         };
-        const res = await axios.get('http://localhost:5000/api/student/dashboard', config);
+        const res = await axios.get(`${API_BASE}/api/student/dashboard`, config);
         setData(res.data.data);
       } catch (error) {
         toast.error('Failed to load dashboard data');

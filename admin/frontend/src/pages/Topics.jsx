@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE from '../api';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
 import Table from '../components/Common/Table';
@@ -25,7 +26,7 @@ const Topics = () => {
         headers: { Authorization: `Bearer ${user.token}` },
       };
       const { data } = await axios.get(
-        `http://localhost:5000/api/topics?page=${pageNum}&keyword=${searchKeyword}`,
+        `${API_BASE}/api/topics?page=${pageNum}&keyword=${searchKeyword}`,
         config
       );
       setTopics(data.topics);
@@ -47,7 +48,7 @@ const Topics = () => {
       const config = {
         headers: { Authorization: `Bearer ${user.token}` },
       };
-      await axios.patch(`http://localhost:5000/api/topics/${id}/toggle-status`, {}, config);
+      await axios.patch(`${API_BASE}/api/topics/${id}/toggle-status`, {}, config);
       toast.success('Topic status updated');
       fetchTopics(page, keyword);
     } catch (error) {
@@ -61,7 +62,7 @@ const Topics = () => {
         const config = {
           headers: { Authorization: `Bearer ${user.token}` },
         };
-        await axios.delete(`http://localhost:5000/api/topics/${id}`, config);
+        await axios.delete(`${API_BASE}/api/topics/${id}`, config);
         toast.success('Topic deleted');
         fetchTopics(page, keyword);
       } catch (error) {
